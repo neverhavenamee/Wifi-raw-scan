@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WiFi Scanner</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>WiFi Scanner</h1>
+    <p class="sub">Directly parsing Information Elements bytes of 802.11 Beacon/Probe-Response frames
+       (Windows Native Wifi API — no monitor mode required)</p>
+    <div class="controls">
+      <button id="scanBtn">Rescan</button>
+      <label><input type="checkbox" id="fastScan"> Quick scan (use cache)</label>
+      <span id="status" class="status"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="table-wrap">
+      <table id="apTable">
+        <thead>
+          <tr>
+            <th data-k="ssid">SSID</th>
+            <th data-k="bssid">BSSID (MAC)</th>
+            <th data-k="security">Security</th>
+            <th data-k="cipher">Cipher</th>
+            <th data-k="channel">Channel</th>
+            <th data-k="band">Band</th>
+            <th data-k="phy">PHY</th>
+            <th data-k="rssi_dbm">RSSI</th>
+            <th data-k="stations">Sta</th>
+          </tr>
+        </thead>
+        <tbody id="apBody"></tbody>
+      </table>
+    </section>
+
+    <aside id="detail" class="detail hidden">
+      <button id="closeDetail" class="close">✕</button>
+      <h2 id="detailTitle"></h2>
+      <div id="detailMeta" class="meta"></div>
+      <h3>Raw IE block (hex dump)</h3>
+      <pre id="hexDump" class="hex"></pre>
+      <h3>Decoded Information Elements (TLV) tree</h3>
+      <table class="tlv">
+        <thead><tr><th>Tag</th><th>IE Name</th><th>Len</th><th>Bytes (hex)</th><th>Decoded</th></tr></thead>
+        <tbody id="tlvBody"></tbody>
+      </table>
+    </aside>
+  </main>
+
+  <footer>
+    <span id="count"></span> · Click a row to view raw bytes &amp; parsing details.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
